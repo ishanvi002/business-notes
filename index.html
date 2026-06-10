@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shanvi's Business Studies — Cambridge A Level</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0a1628;--navy2:#0e1f3d;--navy3:#152b55;--gold:#c9a84c;--gold2:#e8c96a;--gold3:#f5e0a0;--white:#ffffff;--text-light:rgba(255,255,255,0.85);--text-muted:rgba(255,255,255,0.55)}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem;background:rgba(10,22,40,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.18)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--gold2)}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{color:var(--text-light);font-size:0.82rem;text-decoration:none;letter-spacing:0.06em;transition:color 0.2s;font-weight:500}
+.nav-links a:hover{color:var(--gold2)}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 20%,rgba(201,168,76,0.08) 0%,transparent 70%),radial-gradient(ellipse 50% 40% at 80% 80%,rgba(201,168,76,0.05) 0%,transparent 60%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);border-radius:100px;padding:0.4rem 1.2rem;font-size:0.75rem;letter-spacing:0.1em;color:var(--gold2);font-weight:600;margin-bottom:2rem;animation:fadeUp 0.8s ease both}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,5.5vw,4.8rem);font-weight:900;line-height:1.08;letter-spacing:-0.02em;animation:fadeUp 0.8s 0.15s ease both}
+.gold{color:var(--gold2);font-style:italic}
+.hero-sub{margin-top:1.5rem;font-size:1.05rem;font-weight:300;color:var(--text-light);line-height:1.7;max-width:560px;animation:fadeUp 0.8s 0.3s ease both}
+.hero-cta{display:flex;gap:1rem;margin-top:2.5rem;flex-wrap:wrap;justify-content:center;animation:fadeUp 0.8s 0.45s ease both}
+.btn-gold{background:var(--gold);color:var(--navy);border:none;border-radius:8px;padding:0.75rem 2rem;font-size:0.9rem;font-weight:600;cursor:pointer;letter-spacing:0.04em;transition:background 0.2s,transform 0.15s;font-family:'DM Sans',sans-serif}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--gold2);border:1px solid rgba(201,168,76,0.45);border-radius:8px;padding:0.75rem 2rem;font-size:0.9rem;font-weight:500;cursor:pointer;letter-spacing:0.04em;transition:background 0.2s,transform 0.15s;font-family:'DM Sans',sans-serif}
+.btn-outline:hover{background:rgba(201,168,76,0.08);transform:translateY(-2px)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,168,76,0.15);border-top:1px solid rgba(201,168,76,0.15);border-bottom:1px solid rgba(201,168,76,0.15)}
+.stat{background:var(--navy);padding:2rem;text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--gold2);line-height:1}
+.stat-label{font-size:0.78rem;letter-spacing:0.08em;color:var(--text-muted);margin-top:0.4rem;font-weight:500}
+.section{padding:5rem 2rem;max-width:1100px;margin:0 auto}
+.section-tag{font-size:0.72rem;letter-spacing:0.14em;color:var(--gold);font-weight:600;text-transform:uppercase;margin-bottom:0.75rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;line-height:1.15;margin-bottom:1rem}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.about-card{background:var(--navy2);border:1px solid rgba(201,168,76,0.18);border-radius:16px;padding:2.5rem}
+.about-card p{color:var(--text-light);line-height:1.8;font-size:0.95rem;margin-bottom:1rem}
+.achievement-list{list-style:none;margin-top:1.5rem}
+.achievement-list li{display:flex;align-items:center;gap:0.75rem;font-size:0.88rem;color:var(--text-light);padding:0.6rem 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+.achievement-list li:last-child{border-bottom:none}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--gold2);flex-shrink:0}
+.author-visual{background:linear-gradient(135deg,var(--navy3) 0%,var(--navy2) 100%);border:1px solid rgba(201,168,76,0.25);border-radius:16px;padding:3rem 2rem;text-align:center}
+.author-initial{width:90px;height:90px;border-radius:50%;background:rgba(201,168,76,0.12);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold2)}
+.author-name{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700}
+.star-badge{display:inline-block;margin-top:1.2rem;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.35);border-radius:8px;padding:0.6rem 1.2rem;font-size:0.85rem;font-weight:600;color:var(--gold2);letter-spacing:0.06em}
+.school-note{margin-top:1rem;font-size:0.8rem;color:var(--text-muted);line-height:1.6}
+.divider{height:1px;background:rgba(201,168,76,0.12);max-width:1100px;margin:0 auto}
+.unit-tabs{display:flex;gap:0.6rem;flex-wrap:wrap;margin:2rem 0 1.5rem}
+.unit-tab{background:transparent;border:1px solid rgba(201,168,76,0.25);border-radius:100px;padding:0.45rem 1.1rem;font-size:0.78rem;font-weight:600;color:var(--text-muted);cursor:pointer;letter-spacing:0.05em;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.unit-tab:hover{border-color:rgba(201,168,76,0.5);color:var(--gold2)}
+.unit-tab.active{background:rgba(201,168,76,0.15);border-color:var(--gold);color:var(--gold2)}
+.unit-section{display:none}
+.unit-section.visible{display:block}
+.unit-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(201,168,76,0.15)}
+.unit-number{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:rgba(201,168,76,0.2);line-height:1}
+.unit-info h2{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:800}
+.unit-info p{font-size:0.82rem;color:var(--text-muted);margin-top:0.2rem}
+.chapters-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.chapter-card{background:var(--navy2);border:1px solid rgba(201,168,76,0.15);border-radius:12px;padding:1.25rem 1.5rem;display:flex;align-items:flex-start;gap:1rem;transition:border-color 0.2s,transform 0.2s;cursor:pointer}
+.chapter-card:hover{border-color:rgba(201,168,76,0.4);transform:translateY(-2px)}
+.chapter-card.coming-soon{opacity:0.7}
+.ch-num{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:rgba(201,168,76,0.25);line-height:1;min-width:36px}
+.ch-info{flex:1}
+.ch-title{font-size:0.9rem;font-weight:600;line-height:1.4;margin-bottom:0.4rem}
+.ch-level{font-size:0.68rem;font-weight:600;letter-spacing:0.08em;padding:0.2rem 0.6rem;border-radius:100px}
+.as-level{background:rgba(100,160,255,0.12);color:#7eb8f7}
+.a-level{background:rgba(201,168,76,0.12);color:var(--gold2)}
+.ch-status{font-size:0.72rem;color:var(--text-muted);margin-top:0.4rem;display:flex;align-items:center;gap:0.3rem}
+.status-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.2)}
+.status-dot.live{background:#4ade80}
+.notes-coming{text-align:center;padding:2rem;background:rgba(201,168,76,0.05);border:1px dashed rgba(201,168,76,0.2);border-radius:12px;margin-top:1.5rem}
+.notes-coming p{color:var(--text-muted);font-size:0.88rem}
+.markers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:2.5rem}
+.marker-card{border:1px solid rgba(201,168,76,0.2);border-radius:14px;overflow:hidden}
+.marker-header{padding:1.25rem 1.5rem;border-bottom:1px solid rgba(201,168,76,0.12)}
+.marker-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--gold2);line-height:1}
+.marker-label{font-size:0.78rem;color:var(--text-muted);letter-spacing:0.06em;font-weight:500}
+.marker-body{padding:1.25rem 1.5rem;background:var(--navy2)}
+.marker-step{display:flex;gap:0.75rem;margin-bottom:0.85rem;font-size:0.84rem;color:var(--text-light);line-height:1.5}
+.marker-step:last-child{margin-bottom:0}
+.step-dot{min-width:20px;height:20px;border-radius:50%;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:700;color:var(--gold2);margin-top:1px;flex-shrink:0}
+footer{border-top:1px solid rgba(201,168,76,0.12);padding:2rem;text-align:center;font-size:0.8rem;color:var(--text-muted)}
+footer span{color:var(--gold2)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){nav{padding:1rem 1.25rem}.nav-links{gap:1.2rem}.about-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.hero h1{font-size:2.2rem}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">Cambridge Business Notes</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#notes">Notes</a></li>
+    <li><a href="#answers">Answer Guides</a></li>
+  </ul>
+</nav>
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-badge">★ Cambridge AS & A Level Business Studies</div>
+  <h1>Master Business Studies<br>the <span class="gold">right way.</span></h1>
+  <p class="hero-sub">Premium notes, answer frameworks, and exam strategies — crafted by a student who achieved an <strong style="color:var(--gold2)">A★</strong> at Cambridge AS & A Level.</p>
+  <div class="hero-cta">
+    <button class="btn-gold" onclick="document.getElementById('notes').scrollIntoView({behavior:'smooth'})">Browse Notes</button>
+    <button class="btn-outline" onclick="document.getElementById('answers').scrollIntoView({behavior:'smooth'})">Answer Guides</button>
+  </div>
+</section>
+<div class="stats">
+  <div class="stat"><div class="stat-num">A★</div><div class="stat-label">Final Grade Achieved</div></div>
+  <div class="stat"><div class="stat-num">AS & A</div><div class="stat-label">Both Levels Covered</div></div>
+  <div class="stat"><div class="stat-num">12/12</div><div class="stat-label">Perfect Score</div></div>
+</div>
+<section class="section" id="about">
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="section-tag">About the Author</div>
+      <div class="section-title">Written by someone<br>who's <em>been there.</em></div>
+      <p>These notes were written by a student who genuinely loves business studies — and who proved it by achieving the highest possible grade at Cambridge AS & A Level.</p>
+      <p>Every page is written with the examiner's mark scheme in mind. No fluff, no textbook copy-pasting — just exactly what you need to score top marks.</p>
+      <ul class="achievement-list">
+        <li><span class="dot"></span>A★ in Cambridge A Level Business Studies</li>
+        <li><span class="dot"></span>Perfect 12/12 score achieved</li>
+        <li><span class="dot"></span>Full coverage of all 36 chapters across AS & A Level</li>
+        <li><span class="dot"></span>Answer frameworks for every question type</li>
+      </ul>
+    </div>
+    <div class="author-visual">
+      <div class="author-initial">SC</div>
+      <div class="author-name">Shanvi Singh Chauhan</div>
+      <div class="star-badge">★ A★ · Cambridge AS & A Level</div>
+      <p class="school-note">Achieved a perfect 12/12 score and an A★ in Cambridge Business Studies — now sharing everything that worked.</p>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+<section class="section" id="notes">
+  <div class="section-tag">Study Resources</div>
+  <div class="section-title">Chapter Notes</div>
+  <p style="color:var(--text-muted);max-width:580px;font-size:0.92rem;line-height:1.7">All 36 chapters organised by unit. Notes will be uploaded chapter by chapter — check back often!</p>
+  <div class="unit-tabs">
+    <button class="unit-tab active" onclick="showUnit('u1',this)">Unit 1 · Business & Environment</button>
+    <button class="unit-tab" onclick="showUnit('u2',this)">Unit 2 · HR Management</button>
+    <button class="unit-tab" onclick="showUnit('u3',this)">Unit 3 · Marketing</button>
+    <button class="unit-tab" onclick="showUnit('u4',this)">Unit 4 · Operations</button>
+    <button class="unit-tab" onclick="showUnit('u5',this)">Unit 5 · Finance</button>
+  </div>
+  <div class="unit-section visible" id="u1">
+    <div class="unit-header"><div class="unit-number">01</div><div class="unit-info"><h2>Business and its Environment</h2><p>9 chapters · Chapters 1–9</p></div></div>
+    <div class="chapters-grid">
+      <div class="chapter-card coming-soon"><div class="ch-num">1</div><div class="ch-info"><div class="ch-title">Enterprise</div><span class="ch-level as-level">AS LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">2</div><div class="ch-info"><div class="ch-title">Business structure</div><span class="ch-level as-level">AS LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">3</div><div class="ch-info"><div class="ch-title">Size of business</div><span class="ch-level as-level">AS LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">4</div><div class="ch-info"><div class="ch-title">Business objectives</div><span class="ch-level as-level">AS LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">5</div><div class="ch-info"><div class="ch-title">Stakeholders in a business</div><span class="ch-level as-level">AS LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">6</div><div class="ch-info"><div class="ch-title">External influences on business activity</div><span class="ch-level a-level">A LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">7</div><div class="ch-info"><div class="ch-title">External economic influences on business activity</div><span class="ch-level a-level">A LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">8</div><div class="ch-info"><div class="ch-title">Business strategy</div><span class="ch-level a-level">A LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">9</div><div class="ch-info"><div class="ch-title">Corporate planning and implementation</div><span class="ch-level a-level">A LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+    </div>
+    <div class="notes-coming"><p>✦ Shanvi's notes for this unit will be uploaded soon. Check back shortly!</p></div>
+  </div>
+  <div class="unit-section" id="u2">
+    <div class="unit-header"><div class="unit-number">02</div><div class="unit-info"><h2>Human Resource Management</h2><p>7 chapters · Chapters 10–16</p></div></div>
+    <div class="chapters-grid">
+      <div class="chapter-card coming-soon"><div class="ch-num">10</div><div class="ch-info"><div class="ch-title">Human resource management</div><span class="ch-level as-level">AS LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">11</div><div class="ch-info"><div class="ch-title">Motivation</div><span class="ch-level as-level">AS LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">12</div><div class="ch-info"><div class="ch-title">Management</div><span class="ch-level as-level">AS LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">13</div><div class="ch-info"><div class="ch-title">Organisational structure</div><span class="ch-level a-level">A LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">14</div><div class="ch-info"><div class="ch-title">Business communication</div><span class="ch-level a-level">A LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">15</div><div class="ch-info"><div class="ch-title">Leadership</div><span class="ch-level a-level">A LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">16</div><div class="ch-info"><div class="ch-title">Human resource management strategy</div><span class="ch-level a-level">A LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+    </div>
+    <div class="notes-coming"><p>✦ Shanvi's notes for this unit will be uploaded soon. Check back shortly!</p></div>
+  </div>
+  <div class="unit-section" id="u3">
+    <div class="unit-header"><div class="unit-number">03</div><div class="unit-info"><h2>Marketing</h2><p>6 chapters · Chapters 17–22</p></div></div>
+    <div class="chapters-grid">
+      <div class="chapter-card coming-soon"><div class="ch-num">17</div><div class="ch-info"><div class="ch-title">The nature of marketing</div><span class="ch-level as-level">AS LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">18</div><div class="ch-info"><div class="ch-title">Market research</div><span class="ch-level as-level">AS LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">19</div><div class="ch-info"><div class="ch-title">The marketing mix – product and price</div><span class="ch-level as-level">AS LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">20</div><div class="ch-info"><div class="ch-title">The marketing mix – promotion and place</div><span class="ch-level as-level">AS LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">21</div><div class="ch-info"><div class="ch-title">Marketing analysis</div><span class="ch-level a-level">A LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">22</div><div class="ch-info"><div class="ch-title">Marketing strategy</div><span class="ch-level a-level">A LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+    </div>
+    <div class="notes-coming"><p>✦ Shanvi's notes for this unit will be uploaded soon. Check back shortly!</p></div>
+  </div>
+  <div class="unit-section" id="u4">
+    <div class="unit-header"><div class="unit-number">04</div><div class="unit-info"><h2>Operations Management</h2><p>6 chapters · Chapters 23–28</p></div></div>
+    <div class="chapters-grid">
+      <div class="chapter-card coming-soon"><div class="ch-num">23</div><div class="ch-info"><div class="ch-title">The nature of operations</div><span class="ch-level as-level">AS LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">24</div><div class="ch-info"><div class="ch-title">Inventory management</div><span class="ch-level as-level">AS LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">25</div><div class="ch-info"><div class="ch-title">Capacity utilisation and outsourcing</div><span class="ch-level as-level">AS LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">26</div><div class="ch-info"><div class="ch-title">Location and scale</div><span class="ch-level a-level">A LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">27</div><div class="ch-info"><div class="ch-title">Quality management</div><span class="ch-level a-level">A LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">28</div><div class="ch-info"><div class="ch-title">Operations strategy</div><span class="ch-level a-level">A LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+    </div>
+    <div class="notes-coming"><p>✦ Shanvi's notes for this unit will be uploaded soon. Check back shortly!</p></div>
+  </div>
+  <div class="unit-section" id="u5">
+    <div class="unit-header"><div class="unit-number">05</div><div class="unit-info"><h2>Finance and Accounting</h2><p>8 chapters · Chapters 29–36</p></div></div>
+    <div class="chapters-grid">
+      <div class="chapter-card coming-soon"><div class="ch-num">29</div><div class="ch-info"><div class="ch-title">Business finance</div><span class="ch-level as-level">AS LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">30</div><div class="ch-info"><div class="ch-title">Forecasting and managing cash flows</div><span class="ch-level as-level">AS LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">31</div><div class="ch-info"><div class="ch-title">Costs</div><span class="ch-level as-level">AS LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">32</div><div class="ch-info"><div class="ch-title">Budgets</div><span class="ch-level as-level">AS LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">33</div><div class="ch-info"><div class="ch-title">Financial statements</div><span class="ch-level a-level">A LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">34</div><div class="ch-info"><div class="ch-title">Analysis of published accounts</div><span class="ch-level a-level">A LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">35</div><div class="ch-info"><div class="ch-title">Investment appraisal</div><span class="ch-level a-level">A LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+      <div class="chapter-card coming-soon"><div class="ch-num">36</div><div class="ch-info"><div class="ch-title">Finance and accounting strategy</div><span class="ch-level a-level">A LEVEL</span><div class="ch-status"><span class="status-dot"></span>Notes coming soon</div></div></div>
+    </div>
+    <div class="notes-coming"><p>✦ Shanvi's notes for this unit will be uploaded soon. Check back shortly!</p></div>
+  </div>
+</section>
+<div class="divider"></div>
+<section class="section" id="answers">
+  <div class="section-tag">Exam Technique</div>
+  <div class="section-title">How to Answer<br>by Mark Allocation</div>
+  <p style="color:var(--text-muted);max-width:580px;font-size:0.92rem;line-height:1.7">The secret to top marks isn't just knowing the content — it's knowing exactly how to structure your answer.</p>
+  <div class="markers-grid">
+    <div class="marker-card"><div class="marker-header" style="background:rgba(201,168,76,0.06)"><div class="marker-num">2</div><div class="marker-label">MARK QUESTION</div></div><div class="marker-body"><div class="marker-step"><span class="step-dot">1</span>State the definition or term clearly — one sentence only.</div><div class="marker-step"><span class="step-dot">2</span>No elaboration needed. Precision wins here, not length.</div><div class="marker-step" style="color:var(--gold2);font-size:0.8rem;font-style:italic"><span class="step-dot" style="font-size:0.5rem">✦</span>Time target: 2–3 minutes max</div></div></div>
+    <div class="marker-card"><div class="marker-header" style="background:rgba(201,168,76,0.06)"><div class="marker-num">4</div><div class="marker-label">MARK QUESTION</div></div><div class="marker-body"><div class="marker-step"><span class="step-dot">1</span>State the point directly (1 mark).</div><div class="marker-step"><span class="step-dot">2</span>Explain it in one sentence (1 mark).</div><div class="marker-step"><span class="step-dot">3</span>Repeat for a second distinct point (2 marks).</div><div class="marker-step" style="color:var(--gold2);font-size:0.8rem;font-style:italic"><span class="step-dot" style="font-size:0.5rem">✦</span>2 points × (state + explain)</div></div></div>
+    <div class="marker-card"><div class="marker-header" style="background:rgba(201,168,76,0.06)"><div class="marker-num">6</div><div class="marker-label">MARK QUESTION</div></div><div class="marker-body"><div class="marker-step"><span class="step-dot">1</span>Make your point clearly (KU).</div><div class="marker-step"><span class="step-dot">2</span>Develop/explain it fully (Dev).</div><div class="marker-step"><span class="step-dot">3</span>Link to the case study context (App).</div><div class="marker-step"><span class="step-dot">4</span>Do this for 2–3 points total.</div><div class="marker-step" style="color:var(--gold2);font-size:0.8rem;font-style:italic"><span class="step-dot" style="font-size:0.5rem">✦</span>Point → Explain → Apply</div></div></div>
+    <div class="marker-card" style="border-color:rgba(201,168,76,0.35)"><div class="marker-header" style="background:rgba(201,168,76,0.1)"><div class="marker-num" style="color:var(--gold)">8</div><div class="marker-label">MARK QUESTION</div></div><div class="marker-body"><div class="marker-step"><span class="step-dot">1</span>Introduction — identify the key issue in one line.</div><div class="marker-step"><span class="step-dot">2</span>2–3 analysis points: State → Explain → Apply to case.</div><div class="marker-step"><span class="step-dot">3</span>Each point must be a full paragraph (3–4 sentences).</div><div class="marker-step"><span class="step-dot">4</span>Examiner wants depth — not a list, a discussion.</div><div class="marker-step" style="color:var(--gold2);font-size:0.8rem;font-style:italic"><span class="step-dot" style="font-size:0.5rem">✦</span>PEEL: Point, Evidence, Explain, Link</div></div></div>
+    <div class="marker-card" style="border-color:rgba(201,168,76,0.4)"><div class="marker-header" style="background:rgba(201,168,76,0.12)"><div class="marker-num" style="color:var(--gold)">12</div><div class="marker-label">MARK QUESTION</div></div><div class="marker-body"><div class="marker-step"><span class="step-dot">1</span>Brief intro — define the concept, set up the debate.</div><div class="marker-step"><span class="step-dot">2</span>2 "for" arguments: fully analysed & applied to case.</div><div class="marker-step"><span class="step-dot">3</span>2 "against" arguments: balanced counter-analysis.</div><div class="marker-step"><span class="step-dot">4</span>Judgement conclusion — give a justified recommendation.</div><div class="marker-step" style="color:var(--gold2);font-size:0.8rem;font-style:italic"><span class="step-dot" style="font-size:0.5rem">✦</span>Must include evaluation to access top marks</div></div></div>
+    <div class="marker-card" style="border-color:rgba(201,168,76,0.5)"><div class="marker-header" style="background:rgba(201,168,76,0.14)"><div class="marker-num" style="color:var(--gold)">20</div><div class="marker-label">MARK QUESTION</div></div><div class="marker-body"><div class="marker-step"><span class="step-dot">1</span>Strong intro — define terms, outline the argument clearly.</div><div class="marker-step"><span class="step-dot">2</span>3 developed arguments FOR — full PEEL paragraphs.</div><div class="marker-step"><span class="step-dot">3</span>2–3 arguments AGAINST — show balanced evaluation.</div><div class="marker-step"><span class="step-dot">4</span>Apply consistently to the given business context.</div><div class="marker-step"><span class="step-dot">5</span>Judgement: weigh up, pick a side, justify confidently.</div><div class="marker-step" style="color:var(--gold2);font-size:0.8rem;font-style:italic"><span class="step-dot" style="font-size:0.5rem">✦</span>This is an essay — plan before you write!</div></div></div>
+  </div>
+</section>
+<footer>Made with ♥ by <span>Shanvi Singh Chauhan</span> · Cambridge AS & A Level Business Studies · A★ Graduate</footer>
+<script>
+function showUnit(id,btn){document.querySelectorAll('.unit-section').forEach(s=>s.classList.remove('visible'));document.querySelectorAll('.unit-tab').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('visible');btn.classList.add('active')}
+</script>
+</body>
+</html>
